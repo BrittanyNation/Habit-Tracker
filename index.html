@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Habit Tracker</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="app">
+    <header class="header">
+      <h1>Habit Tracker</h1>
+      <p>Build streaks. Keep it simple.</p>
+    </header>
+
+    <section class="panel">
+      <form id="habitForm" class="form">
+        <label class="label">
+          Habit name
+          <input id="habitName" class="input" type="text" placeholder="e.g., Drink water" maxlength="40" required />
+        </label>
+
+        <label class="label">
+          Frequency
+          <select id="habitFrequency" class="input">
+            <option value="daily">Daily</option>
+            <option value="weekly">Weekly</option>
+          </select>
+        </label>
+
+        <button class="btn" type="submit">Add Habit</button>
+      </form>
+
+      <div class="toolbar">
+        <div class="filters">
+          <button class="chip is-active" data-filter="all" type="button">All</button>
+          <button class="chip" data-filter="daily" type="button">Daily</button>
+          <button class="chip" data-filter="weekly" type="button">Weekly</button>
+        </div>
+
+        <button id="resetAll" class="btn btn-ghost" type="button">Reset All</button>
+      </div>
+    </section>
+
+    <section class="list">
+      <h2 class="sr-only">Habits</h2>
+      <ul id="habitList" class="habit-list"></ul>
+      <p id="emptyState" class="empty">No habits yet. Add one a
